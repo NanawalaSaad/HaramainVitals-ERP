@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>🕋 HaramainVitals-ERP</h4>
+  <div class="topbar-right">
+    <span class="live-badge">● LIVE</span>
+    <span style="font-size:0.82rem;color:#6c757d;">Hajj & Umrah Intelligence Platform</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="card mb-4" style="background:linear-gradient(135deg,#2D2B55,#1a1a2e);border-radius:16px;">
+  <div class="card-body p-5 text-white">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h1 style="font-weight:800;font-size:2rem;">Heatstroke Prevention<br><span style="color:#c9a84c;">for Holy Pilgrims</span></h1>
+        <p style="color:#a8b2c1;margin:16px 0;">AI-powered wearable system monitoring 10,000+ pilgrims across Hajj & Umrah — real-time vitals, XGBoost ML risk prediction (90% accuracy), and full ERP management.</p>
+        <a href="/predict" class="btn-gold btn me-2">🔍 Predict Risk</a>
+        <a href="/erp" class="btn btn-outline-light btn-sm">📊 ERP Dashboard</a>
+      </div>
+      <div class="col-md-5 text-center">
+        <div style="font-size:5rem;">🕌</div>
+        <p style="color:#c9a84c;font-weight:600;margin-top:8px;">Makkah • Madinah • Arafat</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#2D2B55;"><i class="fas fa-users"></i></div>
+      <div><div class="stat-val">10,000</div><div class="stat-label">Total Pilgrims</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#2ecc71;"><i class="fas fa-brain"></i></div>
+      <div><div class="stat-val">90%</div><div class="stat-label">Model Accuracy</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#c9a84c;"><i class="fas fa-map-marker-alt"></i></div>
+      <div><div class="stat-val">7</div><div class="stat-label">Zones Monitored</div></div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e74c3c;"><i class="fas fa-heartbeat"></i></div>
+      <div><div class="stat-val">54</div><div class="stat-label">Features Tracked</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body p-4">
+        <div style="font-size:2rem;margin-bottom:12px;">⌚</div>
+        <h6 style="font-weight:700;color:#2D2B55;">Wearable IoT</h6>
+        <p style="font-size:0.83rem;color:#6c757d;">ESP32 + MAX30102 + DS18B20 sensors monitoring body temp, heart rate, SpO2 in real-time across all 7 sacred zones.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body p-4">
+        <div style="font-size:2rem;margin-bottom:12px;">🤖</div>
+        <h6 style="font-weight:700;color:#2D2B55;">XGBoost ML Model</h6>
+        <p style="font-size:0.83rem;color:#6c757d;">4-class heatstroke risk prediction (Low/Medium/High/Critical) with 90% accuracy and 0.96 precision on Critical cases.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-body p-4">
+        <div style="font-size:2rem;margin-bottom:12px;">🏢</div>
+        <h6 style="font-weight:700;color:#2D2B55;">Full ERP System</h6>
+        <p style="font-size:0.83rem;color:#6c757d;">Pilgrim registry, camp management, zone monitoring, medical records, and real-time alerts — all in one platform.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Zone Risk Table -->
+<div class="card">
+  <div class="card-header-custom"><i class="fas fa-map-marked-alt" style="color:#c9a84c;"></i> Zone Risk Overview</div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>Zone</th><th>Avg Risk</th><th>Status</th><th>Temp</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>🔴 Arafat</td><td>2.66</td><td><span class="badge-critical">Critical</span></td><td>46°C</td><td><a href="/zones" class="btn btn-sm btn-primary-custom">Monitor</a></td></tr>
+        <tr><td>🟠 Jamarat</td><td>1.50</td><td><span class="badge-high">High</span></td><td>45°C</td><td><a href="/zones" class="btn btn-sm btn-primary-custom">Monitor</a></td></tr>
+        <tr><td>🟡 Mina</td><td>1.19</td><td><span class="badge-medium">Medium</span></td><td>44°C</td><td><a href="/zones" class="btn btn-sm btn-primary-custom">Monitor</a></td></tr>
+        <tr><td>🟢 Safa-Marwa</td><td>0.67</td><td><span class="badge-low">Low</span></td><td>28°C</td><td><a href="/zones" class="btn btn-sm btn-primary-custom">Monitor</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

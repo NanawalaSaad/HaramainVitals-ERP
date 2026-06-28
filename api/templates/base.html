@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HaramainVitals-ERP | {% block title %}{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #DBD4FF;
+      --dark:     #2D2B55;
+      --gold:     #c9a84c;
+      --card:     #ffffff;
+      --text:     #1a1a2e;
+      --low:      #2ecc71;
+      --medium:   #c9a84c;
+      --high:     #e67e22;
+      --critical: #e74c3c;
+      --sidebar:  #2D2B55;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px; min-height: 100vh;
+      background: var(--sidebar);
+      padding: 0; position: fixed;
+      top: 0; left: 0; z-index: 100;
+      display: flex; flex-direction: column;
+    }
+    .sidebar-brand {
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .sidebar-brand h5 {
+      color: var(--gold); font-weight: 700;
+      font-size: 1rem; margin: 0;
+    }
+    .sidebar-brand p { color: #a8b2c1; font-size: 0.72rem; margin: 2px 0 0; }
+    .nav-item { list-style: none; }
+    .nav-link {
+      color: #a8b2c1 !important;
+      padding: 11px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(219,212,255,0.12);
+      color: #ffffff !important;
+      border-left: 3px solid var(--gold);
+    }
+    .nav-link i { width: 18px; text-align: center; }
+    .nav-section {
+      color: #5a6a7a; font-size: 0.68rem;
+      padding: 14px 20px 4px;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* Main content */
+    .main { margin-left: 240px; padding: 28px; width: calc(100% - 240px); }
+
+    /* Topbar */
+    .topbar {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(45,43,85,0.08);
+    }
+    .topbar h4 { color: var(--dark); font-weight: 700; margin: 0; font-size: 1.1rem; }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .live-badge {
+      background: #2ecc71; color: white;
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 600;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: none;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(45,43,85,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-header-custom {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0eeff;
+      font-weight: 600; color: var(--dark);
+      font-size: 0.92rem; display: flex;
+      align-items: center; gap: 8px;
+    }
+
+    /* Stat cards */
+    .stat-card {
+      background: var(--card);
+      border-radius: 14px; padding: 20px;
+      box-shadow: 0 2px 12px rgba(45,43,85,0.08);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .stat-icon {
+      width: 50px; height: 50px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: white;
+    }
+    .stat-val { font-size: 1.6rem; font-weight: 700; color: var(--dark); line-height: 1; }
+    .stat-label { font-size: 0.75rem; color: #6c757d; margin-top: 3px; }
+
+    /* Risk badges */
+    .badge-low      { background:#e8faf0; color:#1a8a4a; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+    .badge-medium   { background:#fef9e7; color:#9a6f00; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+    .badge-high     { background:#fef0e0; color:#b85c00; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+    .badge-critical { background:#fde8e8; color:#c0392b; padding:4px 10px; border-radius:20px; font-size:0.78rem; font-weight:600; }
+
+    /* Table */
+    .table { font-size: 0.86rem; }
+    .table thead th { background: #f8f6ff; color: var(--dark); font-weight: 600; border: none; }
+    .table td { vertical-align: middle; border-color: #f0eeff; }
+    .table-hover tbody tr:hover { background: #f8f6ff; }
+
+    /* Buttons */
+    .btn-primary-custom {
+      background: var(--dark); color: white;
+      border: none; border-radius: 8px;
+      padding: 9px 20px; font-size: 0.88rem;
+      font-weight: 600; transition: all 0.2s;
+    }
+    .btn-primary-custom:hover { background: var(--gold); color: white; }
+    .btn-gold {
+      background: var(--gold); color: white;
+      border: none; border-radius: 8px;
+      padding: 9px 20px; font-weight: 600;
+    }
+
+    /* Form */
+    .form-control, .form-select {
+      border: 1.5px solid #e0d8ff;
+      border-radius: 8px; font-size: 0.88rem;
+      background: #faf9ff;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--dark);
+      box-shadow: 0 0 0 3px rgba(45,43,85,0.1);
+    }
+    .form-label { font-weight: 600; font-size: 0.83rem; color: var(--dark); }
+
+    /* Progress bar */
+    .progress { border-radius: 10px; height: 8px; background: #f0eeff; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0eeff; }
+    ::-webkit-scrollbar-thumb { background: var(--dark); border-radius: 3px; }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <h5>🕋 HaramainVitals</h5>
+    <p>ERP Platform v1.0</p>
+  </div>
+  <ul class="list-unstyled mt-2">
+    <li class="nav-section">Main</li>
+    <li class="nav-item"><a href="/" class="nav-link {% if request.endpoint=='index' %}active{% endif %}"><i class="fas fa-home"></i> Home</a></li>
+    <li class="nav-item"><a href="/predict" class="nav-link {% if request.endpoint=='predict' %}active{% endif %}"><i class="fas fa-heartbeat"></i> Risk Predict</a></li>
+
+    <li class="nav-section">ERP</li>
+    <li class="nav-item"><a href="/erp" class="nav-link {% if request.endpoint=='erp' %}active{% endif %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+    <li class="nav-item"><a href="/pilgrims" class="nav-link {% if request.endpoint=='pilgrims' %}active{% endif %}"><i class="fas fa-users"></i> Pilgrims</a></li>
+    <li class="nav-item"><a href="/zones" class="nav-link {% if request.endpoint=='zones' %}active{% endif %}"><i class="fas fa-map-marker-alt"></i> Zones</a></li>
+    <li class="nav-item"><a href="/alerts" class="nav-link {% if request.endpoint=='alerts' %}active{% endif %}"><i class="fas fa-bell"></i> Alerts</a></li>
+    <li class="nav-item"><a href="/camps" class="nav-link {% if request.endpoint=='camps' %}active{% endif %}"><i class="fas fa-campground"></i> Camps</a></li>
+    <li class="nav-item"><a href="/medical" class="nav-link {% if request.endpoint=='medical' %}active{% endif %}"><i class="fas fa-clinic-medical"></i> Medical</a></li>
+
+    <li class="nav-section">System</li>
+    <li class="nav-item"><a href="/hardware" class="nav-link {% if request.endpoint=='hardware' %}active{% endif %}"><i class="fas fa-microchip"></i> Hardware</a></li>
+    <li class="nav-item"><a href="/analytics" class="nav-link {% if request.endpoint=='analytics' %}active{% endif %}"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+    <li class="nav-item"><a href="/about" class="nav-link {% if request.endpoint=='about' %}active{% endif %}"><i class="fas fa-info-circle"></i> About</a></li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,5 @@
+havenv/
+__pycache__/
+*.pyc
+.env
+erp/haramain.db

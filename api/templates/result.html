@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>📊 Prediction Result</h4>
+  <div class="topbar-right"><a href="/predict" class="btn-primary-custom btn btn-sm">← New Prediction</a></div>
+</div>
+
+<!-- Risk Result Card -->
+<div class="card mb-4" style="border-left:6px solid {{ result.risk_color }};">
+  <div class="card-body p-4">
+    <div class="row align-items-center">
+      <div class="col-md-4 text-center">
+        <div style="font-size:4rem;font-weight:800;color:{{ result.risk_color }};">{{ result.risk_label }}</div>
+        <div style="font-size:1.1rem;color:#6c757d;">Risk Level</div>
+        <div style="font-size:2rem;font-weight:700;color:#2D2B55;margin-top:8px;">{{ result.probability }}%</div>
+        <div style="font-size:0.82rem;color:#6c757d;">Model Confidence</div>
+      </div>
+      <div class="col-md-8">
+        <h6 style="font-weight:700;color:#2D2B55;margin-bottom:16px;">Risk Probability Breakdown</h6>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;font-weight:600;">Low</span><span style="font-size:0.82rem;">{{ result.p_low }}%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:{{ result.p_low }}%;background:#2ecc71;"></div></div>
+        </div>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;font-weight:600;">Medium</span><span style="font-size:0.82rem;">{{ result.p_medium }}%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:{{ result.p_medium }}%;background:#c9a84c;"></div></div>
+        </div>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;font-weight:600;">High</span><span style="font-size:0.82rem;">{{ result.p_high }}%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:{{ result.p_high }}%;background:#e67e22;"></div></div>
+        </div>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between mb-1"><span style="font-size:0.82rem;font-weight:600;">Critical</span><span style="font-size:0.82rem;">{{ result.p_critical }}%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:{{ result.p_critical }}%;background:#e74c3c;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Vitals Summary -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e74c3c;"><i class="fas fa-thermometer-half"></i></div>
+      <div><div class="stat-val">{{ result.body_temp }}°C</div><div class="stat-label">Body Temperature</div></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e67e22;"><i class="fas fa-heartbeat"></i></div>
+      <div><div class="stat-val">{{ result.heart_rate }}</div><div class="stat-label">Heart Rate (bpm)</div></div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#2ecc71;"><i class="fas fa-lungs"></i></div>
+      <div><div class="stat-val">{{ result.spo2 }}%</div><div class="stat-label">SpO2</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recommendations -->
+<div class="card">
+  <div class="card-header-custom"><i class="fas fa-notes-medical" style="color:#c9a84c;"></i> Recommendations</div>
+  <div class="card-body p-4">
+    {% if result.risk_level == 0 %}
+    <div class="alert" style="background:#e8faf0;border-left:4px solid #2ecc71;border-radius:8px;">
+      <strong>✅ Low Risk:</strong> Pilgrim is safe. Continue monitoring. Ensure regular water intake every 20 minutes.
+    </div>
+    {% elif result.risk_level == 1 %}
+    <div class="alert" style="background:#fef9e7;border-left:4px solid #c9a84c;border-radius:8px;">
+      <strong>⚠️ Medium Risk:</strong> Increase water intake immediately. Move to shaded area. Monitor vitals every 10 minutes.
+    </div>
+    {% elif result.risk_level == 2 %}
+    <div class="alert" style="background:#fef0e0;border-left:4px solid #e67e22;border-radius:8px;">
+      <strong>🔶 High Risk:</strong> Move pilgrim to cooling station immediately. Apply cold packs. Contact medical team. Stop all physical activity.
+    </div>
+    {% else %}
+    <div class="alert" style="background:#fde8e8;border-left:4px solid #e74c3c;border-radius:8px;">
+      <strong>🚨 CRITICAL:</strong> EMERGENCY — Call medical team immediately. Move to nearest hospital. Apply aggressive cooling. Do NOT leave pilgrim alone.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

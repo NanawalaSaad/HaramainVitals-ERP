@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Medical Records{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>🏥 Medical Records</h4>
+  <div class="topbar-right"><span class="live-badge">● Live Updates</span></div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e74c3c;"><i class="fas fa-exclamation-triangle"></i></div>
+      <div>
+        <div class="stat-val">
+          {{ records | selectattr('status','equalto','Critical') | list | length }}
+        </div>
+        <div class="stat-label">Critical</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e67e22;"><i class="fas fa-hospital"></i></div>
+      <div>
+        <div class="stat-val">
+          {{ records | selectattr('status','equalto','Admitted') | list | length }}
+        </div>
+        <div class="stat-label">Admitted</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#c9a84c;"><i class="fas fa-user-check"></i></div>
+      <div>
+        <div class="stat-val">
+          {{ records | selectattr('status','equalto','Stable') | list | length }}
+        </div>
+        <div class="stat-label">Stable</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#2ecc71;"><i class="fas fa-check-circle"></i></div>
+      <div>
+        <div class="stat-val">
+          {{ records | selectattr('status','equalto','Treated') | list | length }}
+        </div>
+        <div class="stat-label">Treated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header-custom">
+    <i class="fas fa-clinic-medical" style="color:#e74c3c;"></i> Patient Records
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Record ID</th>
+          <th>Pilgrim</th>
+          <th>Diagnosis</th>
+          <th>Zone</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td><strong>{{ r.id }}</strong></td>
+          <td>{{ r.pilgrim_id }}</td>
+          <td>{{ r.diagnosis }}</td>
+          <td>{{ r.zone }}</td>
+          <td>
+            {% if r.status == 'Critical' %}
+              <span class="badge-critical">Critical</span>
+            {% elif r.status == 'Admitted' %}
+              <span class="badge-high">Admitted</span>
+            {% elif r.status == 'Stable' %}
+              <span class="badge-medium">Stable</span>
+            {% else %}
+              <span class="badge-low">Treated</span>
+            {% endif %}
+          </td>
+          <td style="font-size:0.78rem;color:#6c757d;">{{ r.notes }}</td>
+          <td style="font-size:0.78rem;">{{ r.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

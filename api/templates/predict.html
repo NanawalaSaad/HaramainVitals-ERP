@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Risk Prediction{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>🔍 Heatstroke Risk Prediction</h4>
+  <div class="topbar-right"><span class="live-badge">● ML Active</span></div>
+</div>
+
+<div class="card">
+  <div class="card-header-custom"><i class="fas fa-heartbeat" style="color:#e74c3c;"></i> Enter Pilgrim Vitals</div>
+  <div class="card-body p-4">
+    <form method="POST" action="/predict">
+      <div class="row g-3">
+
+        <div class="col-12"><h6 style="color:#2D2B55;font-weight:700;border-bottom:2px solid #DBD4FF;padding-bottom:6px;">👤 Pilgrim Profile</h6></div>
+        <div class="col-md-3">
+          <label class="form-label">Age</label>
+          <input type="number" name="age" class="form-control" value="45" min="18" max="90">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">BMI</label>
+          <input type="number" name="bmi" class="form-control" value="25" step="0.1">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Medical History Heatstroke</label>
+          <select name="medical_history_heatstroke" class="form-select">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Diuretic Medication</label>
+          <select name="medication_diuretic" class="form-select">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+
+        <div class="col-12 mt-2"><h6 style="color:#2D2B55;font-weight:700;border-bottom:2px solid #DBD4FF;padding-bottom:6px;">⌚ Wearable Vitals</h6></div>
+        <div class="col-md-3">
+          <label class="form-label">Body Temp (°C)</label>
+          <input type="number" name="body_temp_c" class="form-control" value="37.5" step="0.1" min="36" max="42.5">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Heart Rate (bpm)</label>
+          <input type="number" name="heart_rate_bpm" class="form-control" value="90" min="50" max="180">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">SpO2 (%)</label>
+          <input type="number" name="spo2_percent" class="form-control" value="97" step="0.1" min="88" max="100">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Respiratory Rate (bpm)</label>
+          <input type="number" name="respiratory_rate_bpm" class="form-control" value="16" min="10" max="40">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Sweat Rate Index (0-10)</label>
+          <input type="number" name="sweat_rate_index" class="form-control" value="3" step="0.1" min="0" max="10">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">GCS Score (3-15)</label>
+          <input type="number" name="gcs_score_estimate" class="form-control" value="15" min="3" max="15">
+        </div>
+
+        <div class="col-12 mt-2"><h6 style="color:#2D2B55;font-weight:700;border-bottom:2px solid #DBD4FF;padding-bottom:6px;">🌡️ Environment</h6></div>
+        <div class="col-md-3">
+          <label class="form-label">Ambient Temp (°C)</label>
+          <input type="number" name="ambient_temp_c" class="form-control" value="43" min="24" max="52">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Head Covered</label>
+          <select name="head_covered" class="form-select">
+            <option value="1">Yes</option>
+            <option value="0">No (Ihram)</option>
+          </select>
+        </div>
+
+        <div class="col-12 mt-2"><h6 style="color:#2D2B55;font-weight:700;border-bottom:2px solid #DBD4FF;padding-bottom:6px;">🕋 Ritual Activity</h6></div>
+        <div class="col-md-3">
+          <label class="form-label">Total Walking (km)</label>
+          <input type="number" name="total_walking_today_km" class="form-control" value="5" step="0.1" min="0" max="28">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Arafat Day</label>
+          <select name="is_arafat_day" class="form-select">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Arafat Standing (min)</label>
+          <input type="number" name="arafat_standing_duration_min" class="form-control" value="0" min="0" max="480">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Jamarat Rounds</label>
+          <select name="jamarat_rounds" class="form-select">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Tawaf Laps</label>
+          <select name="tawaf_laps_completed" class="form-select">
+            <option value="0">0</option>
+            <option value="7">7</option>
+            <option value="14">14</option>
+            <option value="21">21</option>
+            <option value="28">28</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Time Since Water (min)</label>
+          <input type="number" name="time_since_last_water_min" class="form-control" value="30" min="0" max="240">
+        </div>
+
+        <div class="col-12 mt-3 text-center">
+          <button type="submit" class="btn-gold btn px-5 py-2" style="font-size:1rem;">
+            <i class="fas fa-brain me-2"></i> Predict Heatstroke Risk
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

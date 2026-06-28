@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>📈 Analytics & Reports</h4>
+  <div class="topbar-right"><span class="live-badge">● Data Insights</span></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon" style="background:#2D2B55;"><i class="fas fa-percentage"></i></div><div><div class="stat-val">90%</div><div class="stat-label">Model Accuracy</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon" style="background:#e74c3c;"><i class="fas fa-exclamation"></i></div><div><div class="stat-val">0.96</div><div class="stat-label">Critical Precision</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon" style="background:#2ecc71;"><i class="fas fa-check"></i></div><div><div class="stat-val">0.90</div><div class="stat-label">F1 Score</div></div></div></div>
+  <div class="col-md-3"><div class="stat-card"><div class="stat-icon" style="background:#c9a84c;"><i class="fas fa-database"></i></div><div><div class="stat-val">10K</div><div class="stat-label">Training Records</div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header-custom"><i class="fas fa-chart-pie" style="color:#c9a84c;"></i> Risk Distribution</div>
+      <div class="card-body p-4">
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Low Risk</span><span style="font-weight:600;">28.6%</span></div><div class="progress"><div class="progress-bar" style="width:28.6%;background:#2ecc71;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Medium Risk</span><span style="font-weight:600;">36.5%</span></div><div class="progress"><div class="progress-bar" style="width:36.5%;background:#c9a84c;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">High Risk</span><span style="font-weight:600;">24.8%</span></div><div class="progress"><div class="progress-bar" style="width:24.8%;background:#e67e22;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Critical</span><span style="font-weight:600;">10.0%</span></div><div class="progress"><div class="progress-bar" style="width:10%;background:#e74c3c;"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header-custom"><i class="fas fa-map" style="color:#c9a84c;"></i> Zone Risk Summary</div>
+      <div class="card-body p-4">
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Arafat</span><span class="badge-critical">2.66</span></div><div class="progress"><div class="progress-bar" style="width:88%;background:#e74c3c;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Jamarat</span><span class="badge-high">1.50</span></div><div class="progress"><div class="progress-bar" style="width:50%;background:#e67e22;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Mina</span><span class="badge-medium">1.19</span></div><div class="progress"><div class="progress-bar" style="width:40%;background:#c9a84c;"></div></div></div>
+        <div class="mb-3"><div class="d-flex justify-content-between mb-1"><span style="font-size:0.85rem;">Safa-Marwa</span><span class="badge-low">0.67</span></div><div class="progress"><div class="progress-bar" style="width:22%;background:#2ecc71;"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

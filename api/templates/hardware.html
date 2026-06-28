@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Hardware Status{% endblock %}
+{% block content %}
+<div class="topbar">
+  <h4>🔧 IoT Hardware Status</h4>
+  <div class="topbar-right"><span class="live-badge">● ESP32 Network</span></div>
+</div>
+<div class="row g-3">
+  {% for d in devices %}
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 style="font-weight:700;color:#2D2B55;">{{ d.id }}</h6>
+          {% if d.status == 'Online' %}
+          <span style="background:#e8faf0;color:#1a8a4a;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">● Online</span>
+          {% else %}
+          <span style="background:#fde8e8;color:#c0392b;padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">● Offline</span>
+          {% endif %}
+        </div>
+        <p style="font-size:0.82rem;color:#6c757d;margin-bottom:12px;">📍 {{ d.zone }} | Last: {{ d.last_ping }}</p>
+        <div class="row text-center">
+          <div class="col-4">
+            <div style="font-size:1.1rem;font-weight:700;color:#e67e22;">{{ d.temp }}°C</div>
+            <div style="font-size:0.7rem;color:#6c757d;">Zone Temp</div>
+          </div>
+          <div class="col-4">
+            <div style="font-size:1.1rem;font-weight:700;color:#2D2B55;">{{ d.battery }}%</div>
+            <div style="font-size:0.7rem;color:#6c757d;">Battery</div>
+          </div>
+          <div class="col-4">
+            <div style="font-size:1.1rem;font-weight:700;color:#2ecc71;">ESP32</div>
+            <div style="font-size:0.7rem;color:#6c757d;">Device</div>
+          </div>
+        </div>
+        <div class="progress mt-3">
+          <div class="progress-bar" style="width:{{ d.battery }}%;
+            background:{% if d.battery<20 %}#e74c3c{% elif d.battery<50 %}#e67e22{% else %}#2ecc71{% endif %};">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
