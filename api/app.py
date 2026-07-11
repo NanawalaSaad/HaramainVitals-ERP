@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 from datetime import datetime
 import sys
+import os
 
-sys.path.append(r'D:\HaramainVitals-ERP')
+sys.path.append(os.path.join(os.path.dirname(__file__),'..')
 from erp.database import (
    get_erp_stats, get_active_alerts, get_pilgrims,
    get_medical_records, get_devices, get_camps,
